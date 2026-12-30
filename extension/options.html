@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hermes in Chrome - options</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { font: 14px/1.5 -apple-system, system-ui, sans-serif; max-width: 34rem; margin: 3rem auto; padding: 0 1.25rem; }
+      h1 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+      p.hint { color: #888; margin-top: 0; }
+      label { display: block; margin: 1rem 0 0.35rem; font-weight: 600; }
+      input { width: 100%; padding: 0.5rem; font: inherit; border: 1px solid #8888; border-radius: 6px; }
+      .row { display: flex; gap: 0.5rem; margin-top: 1.25rem; }
+      button { padding: 0.5rem 0.9rem; font: inherit; border-radius: 6px; border: 1px solid #8888; background: #8881; cursor: pointer; }
+      button.primary { background: #2f7d32; color: #fff; border-color: #2f7d32; }
+      pre { background: #8881; padding: 0.75rem; border-radius: 6px; overflow-x: auto; white-space: pre-wrap; }
+      code { font-family: ui-monospace, SFMono-Regular, monospace; }
+    </style>
+  </head>
+  <body>
+    <h1>Hermes in Chrome</h1>
+    <p class="hint">This extension only talks to a bridge on 127.0.0.1. Nothing leaves your machine.</p>
+
+    <label for="base">Bridge URL</label>
+    <input id="base" placeholder="http://127.0.0.1:8787" />
+
+    <label for="token">Token</label>
+    <input id="token" placeholder="paste the contents of ~/.hermes/browser-bridge/token" />
+
+    <div class="row">
+      <button class="primary" id="save">Save</button>
+      <button id="test">Test connection</button>
+    </div>
+
+    <pre id="out">not tested yet</pre>
+
+    <p class="hint">
+      Start the bridge with <code>python3 bridge/hic.py</code>, then paste its token here.
+      The badge on the toolbar icon reads <code>on</code> when the loop is polling,
+      <code>off</code> when the bridge is unreachable, <code>key</code> when the token is wrong.
+    </p>
+
+    <script src="options.js"></script>
+  </body>
+</html>
